@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MR JERRY YT - Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>MR JERRY YT</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tournaments.html">Tournaments</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <div class="contact-details">
+        <p>Have questions or need support? Reach out to us!</p>
+
+        <h3>Quick Links:</h3>
+        <ul>
+          <li><a href="https://wa.me/YOUR_WHATSAPP_NUMBER" target="_blank">WhatsApp Us</a></li>
+          <li><a href="https://www.instagram.com/hh0796801" target="_blank">Instagram: @hh0796801</a></li>
+          <li><a href="https://www.tiktok.com/@Jerry426260" target="_blank">TikTok: @Jerry426260</a></li>
+        </ul>
+
+        <h3>Send us a message:</h3>
+        <form class="contact-form" onsubmit="downloadMessage(event)">
+          <div class="form-group">
+            <label for="username">Your Name:</label>
+            <input type="text" id="username" name="username" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="button">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 MR JERRY YT. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function downloadMessage(event) {
+      event.preventDefault(); // Prevent form from submitting normally
+
+      const name = document.getElementById('username').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !message) {
+        alert("Please fill in both name and message.");
+        return;
+      }
+
+      const fullMessage = `Message for MR JERRY YT\n\nFrom: ${name}\n\n${message}`;
+      const blob = new Blob([fullMessage], { type: "text/plain" });
+      const link = document.createElement("a");
+
+      link.href = URL.createObjectURL(blob);
+      link.download = `MR-JERRY-MSG-${name.replace(/\s+/g, '_')}.txt`;
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
+
+
